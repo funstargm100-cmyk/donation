@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GiveHope - Donation</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+
+  <div class="logo">💙GiveHope</div>
+
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+   <a class="donate-btn" href="#">Donate Now</a>
+</header>
+
+<section class="hero fade-up">
+
+  <div class="hero-text">
+    <h1>Together We Can Make a Difference</h1>
+    <p>Your generosity helps us provide essential resources and support to underserved communities.</p>
+    <div class="hero-buttons">
+      
+      <a href="#" class="secondary-btn">Donate Now</a>
+    </div>
+  </div>
+  <img src="assets/hero.jpg" alt="Volunteer Image">
+</section>
+
+<section class="stats fade-up">
+  <div><strong><span class="counter" data-target="600">0</span>+</strong><p>Lives Impacted</p></div>
+  <div><strong><span class="counter" data-target="45000">0</span>+</strong><p>Funds Raised</p></div>
+  <div><strong><span class="counter" data-target="10">0</span>+</strong><p>Projects</p></div>
+</section>
+
+<section class="impact fade-up">
+  <h2>Where Your Donation Goes</h2>
+  <p>Every Penny you donate directly supports our mission to uplift handicup communities.</p>
+
+  <div class="cards">
+    <div class="card"><img src="assets/education.jpg"><h3>Education</h3><p>Supporting underprivileged children.</p></div>
+    <div class="card"><img src="assets/healthcare.jpg"><h3>Healthcare</h3><p>Providing medical care.</p></div>
+    <div class="card"><img src="assets/housing.jpg"><h3>Housing</h3><p>Affordable homes for families.</p></div>
+    <div class="card"><img src="assets/nutrition.jpg"><h3>Nutrition</h3><p>Food & clean water access.</p></div>
+  </div>
+
+  <a class="impact-btn" href="#">Make Your Impact Today</a>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <h3>GiveHope</h3>
+    <p>Supporting and uplifting underserved communities.</p>
+  </div>
+   <div class="footer-right">
+    <p>Email: info@givehope.org</p>
+    <p>Phone: +233 24 000 0000</p>
+  </div>
+</footer>
+
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+
+<script>
+const counters = document.querySelectorAll('.counter');
+const speed = 60;
+counters.forEach(counter => {
+  const update = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const step = Math.ceil(target / speed);
+    if(count < target){
+      counter.innerText = count + step;
+      requestAnimationFrame(update);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  const obs = new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){
+      update();
+      obs.disconnect();
+    }
+  });
+  obs.observe(counter);
+});
+</script>
+
+</body>
+</html>
